@@ -1,0 +1,116 @@
+services:
+  db:
+    image: postgres:15-bookworm
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: billing_db
+      TZ: Asia/Novosibirsk
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - /etc/localtime:/etc/localtime:ro # <-- ДОБАВИТЬ ЭТО
+      - /etc/timezone:/etc/timezone:ro # <-- И ЭТО
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d billing_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    image: ghcr.io/vvsparrow/titan-web:${IMAGE_TAG:-latest}
+    restart: always
+    env_file:
+      - .env
+    command: >
+      sh -c "python manage.py migrate &&
+             gunicorn core.wsgi:application --bind 0.0.0.0:8000 "
+
+    environment:
+      # Передаем Django строку подключения к базе из .env
+      - DATABASE_URL=${DB_URL}
+      - TZ=Asia/Novosibirsk
+    # На ПК используем порт 8001 (8000 уже занят ботом)
+    ports:
+      - "8001:8000"
+    # ВОТ ЭТОТ БЛОК НУЖНО ДОБАВИТЬ:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web_proxy"
+      - "traefik.http.routers.titan-web.rule=Host(`${WEB_DOMAIN:-localhost}`)"
+      - "traefik.http.routers.titan-web.entrypoints=${WEB_ENTRYPOINT:-web}"
+      - "traefik.http.routers.titan-web.tls=${WEB_TLS:-false}"
+      - "traefik.http.routers.titan-web.tls.certresolver=${WEB_RESOLVER:-}"
+      - "traefik.http.services.titan-web.loadbalancer.server.port=8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - web_proxy
+      - default
+
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+
+  bot:
+    # Оставляем build для ПК, но указываем имя образа для сервера
+    build: .
+    image: ghcr.io/vvsparrow/titan-bot:${IMAGE_TAG:-latest}
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+      xray-proxy:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Novosibirsk
+    networks:
+      - web_proxy
+      - default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web_proxy"
+      - "traefik.http.routers.titan-bot-webhook.rule=Host(`${WEB_DOMAIN:-localhost}`) && PathPrefix(`/webhook/paykeeper`)"
+      - "traefik.http.routers.titan-bot-webhook.entrypoints=${WEB_ENTRYPOINT:-web}"
+      - "traefik.http.routers.titan-bot-webhook.tls=${WEB_TLS:-false}"
+      - "traefik.http.routers.titan-bot-webhook.tls.certresolver=${WEB_RESOLVER:-}"
+      - "traefik.http.services.titan-bot-webhook.loadbalancer.server.port=8000"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+
+  xray-proxy:
+    image: teddysun/xray
+    container_name: xray-proxy
+    restart: always
+    environment:
+      - TZ=Asia/Novosibirsk
+    volumes:
+      - ./xray_config.json:/etc/xray/config.json
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    networks:
+      - default
+
+volumes:
+  pgdata:
+
+networks:
+  default:
+  web_proxy:
+    external: true

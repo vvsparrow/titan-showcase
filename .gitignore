@@ -1,0 +1,36 @@
+# Python (кэш и байт-код)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Окружение (Secrets & Virtual Envs)
+.env
+.env.*
+venv/
+.venv/
+env/
+
+# Docker & Database
+postgres_data/
+
+# Логи и системные файлы
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Neovim / Vim
+*.swp
+*.swo
+Session.vim
+.netrwhist
+undo/
+tags
+# Если LazyVim создает локальный лок-файл плагинов (редко, но бывает)
+lazy-lock.json
+
+# zellij
+.zellij/
+docker-compose.override.yml

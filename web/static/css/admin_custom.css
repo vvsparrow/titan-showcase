@@ -1,0 +1,39 @@
+/* 1. Скрываем ненужные заголовки */
+#content h1 {
+    display: none;
+}
+
+/* 2. УНИФИКАЦИЯ: Делаем все короткие поля одинаковыми */
+.vTextField, .vURLField, .vEmailField, .field-name textarea {
+    width: 350px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    box-sizing: border-box !important; /* Критично для выравнивания */
+    padding: 4px 8px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    font-family: sans-serif !important;
+    font-size: 13px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+/* 3. Специфические правки для поля Имя (так как это textarea) */
+.field-name textarea {
+    resize: none !important;
+    overflow: hidden !important;
+}
+
+/* 4. Большие поля (Адрес, Комментарий) */
+.vLargeTextField {
+    width: 500px !important;
+    height: 80px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    resize: vertical !important; /* Адрес и коммент можно тянуть только вниз */
+}
+
+/* Оступы для чистоты */
+#content { padding-top: 20px; }
+.form-row { padding: 12px 10px !important; }

@@ -1,0 +1,33 @@
+stages:
+  - deploy
+
+deploy_production:
+  stage: deploy
+  image: alpine:latest # Используем легчайший Linux
+  only:
+    - main # Запускать только при пуше в main
+  before_script:
+    # 1. Устанавливаем SSH-клиент и RSYNC
+    - apk add --no-cache openssh-client rsync
+    # 2. Запускаем ssh-agent
+    - eval $(ssh-agent -s)
+    # 3. Добавляем ключ из переменных GitLab (удаляем переносы строк винды, если есть)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    # 4. Создаем папку .ssh и отключаем проверку хоста (чтобы не спрашивал yes/no)
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+
+  script:
+    - echo "🚀 Starting deployment to $SSH_HOST..."
+
+    # 5. Синхронизируем файлы (rsync)
+    # --delete: удаляет на сервере файлы, которых нет у тебя (чистота)
+    # --exclude: НЕ трогаем .env (там прод-ключи!) и .git (мусор)
+    - rsync -avz --delete --exclude '.env' --exclude '.env.prod' --exclude '.git*' --exclude 'venv' ./ root@$SSH_HOST:/opt/billing-bot/
+
+    # 6. Перезапускаем контейнеры на сервере по SSH
+    - echo "🔄 Restarting Docker containers..."
+    - ssh root@$SSH_HOST "cd /opt/billing-bot && docker compose up -d --build --remove-orphans"
+
+    - echo "✅ Deployment Complete!"

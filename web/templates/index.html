@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - IPSVN-PAY{% endblock %}
+
+{% block content %}
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2>Монтаж, аренда и ремонт систем видеонаблюдения и интернет-оборудования</h2>
+        <p style="font-size: 1.1rem; color: #555;">Профессиональные решения для видеомониторинга и настройки стабильного доступа в интернет в Новосибирске и области.</p>
+    </div>
+
+    <!-- БЛОК: Ремонт -->
+    <div style="padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fafafa; margin-bottom: 30px;">
+        <h4>🛠 Ремонт и диагностика оборудования</h4>
+        <p style="font-size: 0.9rem;">Профессиональное восстановление, настройка и техническое обслуживание коммуникационного оборудования, интернет-шлюзов и систем видеомониторинга.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+        <div style="padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fafafa;">
+            <h4>🎥 Видеомониторинг</h4>
+            <p style="font-size: 0.9rem;">Аренда и установка систем наблюдения за строительными площадками, частными домами и объектами с доступом к архиву 24/7.</p>
+        </div>
+        <div style="padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fafafa;">
+            <h4>🌐 Интернет-оборудование</h4>
+            <p style="font-size: 0.9rem;">Настройка стабильного доступа в сеть и Wi-Fi покрытия на объектах любой сложности с использованием современного оборудования.</p>
+        </div>
+    </div>
+
+    <div style="background: #333; color: #fff; padding: 30px; border-radius: 10px; margin-bottom: 30px;">
+        <h3 style="margin-top: 0;">Как мы работаем:</h3>
+        <ol style="line-height: 2;">
+            <li><b>Заключение договора:</b> Официальное оформление услуг абонентского обслуживания.</li>
+            <li><b>Инсталляция и ремонт:</b> Выезд специалиста, монтаж, настройка или ремонт оборудования на вашем объекте.</li>
+            <li><b>Сопровождение:</b> Круглосуточный мониторинг работоспособности и техническая поддержка.</li>
+        </ol>
+    </div>
+
+    <div style="text-align: center;">
+        <p>Для ознакомления со стоимостью услуг перейдите в раздел тарифов:</p>
+        <a href="/tariffs/" style="display: inline-block; background: #0066cc; color: #fff; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">Посмотреть услуги и цены</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ТИТАН - Биллинг{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: #333; color: #fff; padding: 1rem; text-align: center; }
+        nav { background: #444; color: #fff; padding: 0.5rem; text-align: center; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        main { padding: 20px; max-width: 900px; margin: 0 auto; flex: 1; }
+        
+        footer { background: #f8f9fa; padding: 30px 20px; border-top: 1px solid #dee2e6; font-size: 0.8rem; color: #444; }
+        .footer-container { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .footer-section { flex: 1; min-width: 200px; }
+        .footer-logos { text-align: right; }
+        .footer-logos img { max-width: 280px; height: auto; }
+        .footer-bottom { text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #eee; width: 100%; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>IPsvn - ремонт, аренда интернет-оборудования и видеонаблюдения</h1>
+    </header>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/tariffs/">Тарифы</a>
+        <a href="/contacts/">Контакты</a>
+<!--        <a href="/titan-office/">Вход</a>-->
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <strong>ИП Кочетков А.С.</strong><br>
+                ИНН: 543241020801<br>
+                ОГРНИП: 320547600024569<br>
+                Обслуживание в филиале № 5440 банк ВТБ (ПАО)
+            </div>
+            <div class="footer-section">
+                <strong>Документы:</strong><br>
+                <a href="/offer/">Публичная оферта</a><br>
+                <a href="/privacy/">Политика конфиденциальности</a><br>
+                <a href="/refund/">Правила оплаты и возврата</a>
+            </div>
+            <div class="footer-section footer-logos">
+                <img src="{% static 'images/payments.png' %}" alt="Прием платежей через PayKeeper: МИР, СБП, Visa, Mastercard">
+                <p style="margin-top: 5px; color: #888;">Безопасные платежи через PayKeeper</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 IPSVN-PAY. Информация на сайте носит справочный характер.
+        </div>
+    </footer>
+</body>
+</html>

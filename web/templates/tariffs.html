@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Услуги и тарифы - IPSVN-PAY{% endblock %}
+
+{% block content %}
+    <h2>Наши услуги и тарифы</h2>
+    <p>Мы предлагаем комплексные решения по аренде, ремонту и техническому обслуживанию систем видеонаблюдения и интернет-оборудования. Оплата услуг производится согласно договору абонентского обслуживания.</p>
+
+    <!-- Секция: Ремонт (НОВАЯ, для банка) -->
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 30px; background: #fff;">
+        <h3 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">🛠 Ремонт и диагностика интернет-оборудования и систем видеонаблюдения</h3>
+        <p>Восстановление работоспособности коммуникационных систем.</p>
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+            <div style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px dashed #ccc;">
+                <strong>Выезд:</strong>
+                <ul style="margin: 10px 0;">
+                    <li>Диагностика и устранение неисправностей: <b>от 2 800 ₽</b></li>
+                    <li>Транспортные расходы: <b>14 ₽/км (путь туда и обратно)</b> (от м. Березовая роща)</li>
+                    <li style="list-style: none; margin-top: 10px; font-size: 0.85rem; color: #666;">* Без учета стоимости расходных материалов и замены вышедшего из строя оборудования</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Секция: Видеонаблюдение -->
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 30px; background: #fff;">
+        <h3 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">🎥 Видеонаблюдение в аренду</h3>
+        <p>Предоставляем оборудование для видеомониторинга объектов (стройки, загородные участки, периметры). Контроль ситуации в реальном времени.</p>
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+            <div style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px dashed #ccc;">
+                <strong>Инсталляция (Разово):</strong>
+                <ul style="margin: 10px 0;">
+                    <li>Монтаж и настройка: <b>от 2 800 ₽</b></li>
+                    <li>Транспортные расходы: <b>14 ₽/км (путь туда и обратно)</b> (от м. Березовая роща)</li>
+                </ul>
+            </div>
+            <div style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px dashed #ccc;">
+                <strong>Абонентская плата:</strong>
+                <ul style="margin: 10px 0;">
+                    <li>Аренда и техподдержка: <b>от 2 500 ₽/мес.</b></li>
+                    <li>Доступ к облачному архиву 24/7.</li>
+                    <li>Оборудование остается в собственности Исполнителя.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Секция: Интернет -->
+    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 30px; background: #fff;">
+        <h3 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">🌐 Аренда и настройка интернет-оборудования</h3>
+        <p>Установка и настройка оборудования для стабильного доступа в сеть. Организация Wi-Fi покрытия на любых площадях вашего объекта.</p>
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+            <div style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px dashed #ccc;">
+                <strong>Инсталляция (Разово):</strong>
+                <ul style="margin: 10px 0;">
+                    <li>Настройка и запуск оборудования: <b>от 2 800 ₽</b></li>
+                    <li>Транспортные расходы: <b>14 ₽/км (путь туда и обратно)</b> (от м. Березовая роща)</li>
+                </ul>
+            </div>
+            <div style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px dashed #ccc;">
+                <strong>Абонентская плата:</strong>
+                <ul style="margin: 10px 0;">
+                    <li>Аренда и сопровождение: <b>от 2 500 ₽/мес.</b></li>
+                    <li>Техподдержка и выезд мастера.</li>
+                    <li>Оборудование остается в собственности Исполнителя.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <p style="font-size: 0.85rem; color: #777; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
+        * Итоговая стоимость рассчитывается индивидуально и фиксируется в договоре. Все расчеты производятся в рублях РФ.
+    </p>
+{% endblock %}

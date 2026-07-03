@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { 
+            background-color: var(--tg-theme-bg-color, #ffffff); 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; color: var(--tg-theme-text-color, #000000);
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="status">Загрузка оплаты СБП...</div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        // Получаем чистый URL из Django
+        const payUrl = "{{ pay_url|safe }}";
+
+        if (payUrl && payUrl !== "None" && payUrl !== "") {
+            // Мгновенный переход внутри окна
+            window.location.replace(payUrl);
+        } else {
+            document.getElementById('status').innerText = "Ошибка: ссылка не найдена или пуста";
+        }
+    </script>
+</body>
+</html>
